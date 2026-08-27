@@ -1,0 +1,12 @@
+{
+  "pages": 599,
+  "registered": 1194,
+  "saved": 1153,
+  "unmatchedPdf": 40,
+  "duplicateCpf": 4,
+  "cardsDetected": 1197,
+  "skippedInvalidRows": 0,
+  "registeredWithoutCard": 41,
+  "scale": 2,
+  "generatedAt": "2026-08-25T20:13:53.518Z"
+}

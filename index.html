@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portal do Candidato — Olimpíada Brasileira de Geoinformação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#003fb1",
+            "primary-container": "#1a56db",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#d4dcff",
+            "primary-fixed": "#dbe1ff",
+            "primary-fixed-dim": "#b5c4ff",
+            "secondary": "#006c49",
+            "secondary-container": "#6cf8bb",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#00714d",
+            "secondary-fixed": "#6ffbbe",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "background": "#f9f9ff",
+            "on-background": "#141b2b",
+            "surface": "#f9f9ff",
+            "on-surface": "#141b2b",
+            "on-surface-variant": "#434654",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "surface-container": "#e9edff",
+            "surface-container-high": "#e1e8fd",
+            "surface-container-highest": "#dce2f7",
+            "outline": "#737686",
+            "outline-variant": "#c3c5d7"
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          spacing: {
+            "edge-margin-desktop": "2.5rem",
+            "edge-margin-mobile": "1rem",
+            "container-max": "1280px",
+            "unit-xs": "0.25rem",
+            "unit-sm": "0.5rem",
+            "unit-md": "1rem",
+            "unit-lg": "1.5rem",
+            "unit-xl": "2.5rem"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      direction: ltr;
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .view { display: none !important; }
+    .view.is-active { display: flex !important; }
+    .view.is-active .animate-fade-up { animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .view.is-active .animate-entrance { animation: fadeScaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .spinner {
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+    }
+    .input-glow:focus-within { box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15); }
+    .shadow-institutional {
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.04), 0 8px 10px -6px rgba(0,0,0,0.01);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-[100dvh] flex flex-col font-sans antialiased">
+  <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] rounded-full bg-primary-fixed-dim/20 blur-[120px]"></div>
+    <div class="absolute top-[40%] -right-[10%] w-[60%] h-[60%] rounded-full bg-surface-container-high/40 blur-[100px]"></div>
+  </div>
+
+  <header class="bg-surface/90 backdrop-blur-sm fixed top-0 w-full shadow-sm z-50">
+    <div class="flex justify-between items-center px-edge-margin-mobile md:px-edge-margin-desktop h-16 w-full max-w-container-max mx-auto">
+      <a href="#/" class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">school</span>
+        <span class="text-[20px] leading-7 font-semibold text-primary tracking-tight">Portal do Candidato</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center px-edge-margin-mobile md:px-edge-margin-desktop pt-24 pb-unit-xl relative z-10 w-full">
+
+    <!-- INÍCIO -->
+    <section id="view-inicio" class="view is-active w-full justify-center">
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-institutional p-unit-lg w-full max-w-md animate-fade-up">
+        <div class="flex flex-col items-center mb-unit-lg border-b border-surface-container-low pb-unit-md">
+          <div class="flex items-center gap-unit-sm text-primary mb-unit-sm">
+            <span class="material-symbols-outlined" style="font-size:32px;font-variation-settings:'FILL' 1;">school</span>
+            <span class="text-[20px] leading-7 font-semibold tracking-tight text-primary">Topo do Saber</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-unit-lg">
+          <div class="text-center">
+            <h1 class="text-[24px] leading-8 font-semibold text-on-surface mb-unit-xs">Selecione sua Olimpíada</h1>
+            <p class="text-[14px] leading-5 text-on-surface-variant">Escolha a competição para acessar seu portal exclusivo.</p>
+          </div>
+          <form id="form-inicio" class="flex flex-col gap-unit-md">
+            <div class="flex flex-col gap-1">
+              <label class="sr-only" for="olimpiada-select">Selecione a Olimpíada</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" style="font-size:20px;">public</span>
+                <select id="olimpiada-select" class="w-full h-12 pl-10 pr-10 border border-outline-variant rounded-lg bg-surface-container-lowest text-[16px] text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer">
+                  <option disabled selected value="">Escolha uma opção...</option>
+                  <option value="obgeoinfo">Olimpíada Brasileira de Geoinformação</option>
+                  <option value="onc">Olimpíada Nacional de Ciências</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+              </div>
+              <p id="olimpiada-error" class="hidden text-[12px] leading-4 text-error mt-1">Selecione uma olimpíada para continuar.</p>
+            </div>
+            <button type="submit" class="w-full h-12 bg-primary-container text-on-primary rounded-lg text-[14px] font-semibold hover:bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary flex items-center justify-center gap-unit-sm group">
+              Consultar acesso
+              <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" style="font-size:20px;">arrow_forward</span>
+            </button>
+          </form>
+        </div>
+        <div class="mt-unit-lg pt-unit-md border-t border-surface-container-low flex items-start gap-unit-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-secondary" style="font-size:16px;">verified_user</span>
+          <p class="text-[12px] leading-4 opacity-80">Acesso seguro exclusivo para candidatos registrados.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSULTA -->
+    <section id="view-consulta" class="view w-full justify-center">
+      <div class="w-full max-w-[450px] bg-surface-container-lowest rounded-xl shadow-institutional border border-outline-variant/30 p-8 md:p-12 animate-fade-up">
+        <div class="flex justify-center mb-8">
+          <div class="w-16 h-16 bg-surface-container-high rounded-lg flex items-center justify-center border border-outline-variant/50">
+            <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings:'FILL' 1;">account_balance</span>
+          </div>
+        </div>
+        <div class="text-center mb-8">
+          <h1 class="text-[24px] leading-8 font-semibold text-on-surface mb-2" id="consulta-titulo">Consulta de Prova</h1>
+          <p class="text-[14px] leading-5 text-on-surface-variant" id="consulta-texto">Informe seu CPF para localizar sua prova.</p>
+        </div>
+        <form id="searchForm" class="flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <label class="text-[14px] leading-5 font-semibold text-on-surface" for="cpf">CPF</label>
+            <div class="relative flex items-center input-glow rounded transition-shadow duration-200">
+              <span class="material-symbols-outlined absolute left-3 text-outline">badge</span>
+              <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"
+                class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded text-[16px] text-on-surface placeholder:text-outline focus:border-primary focus:ring-0 focus:outline-none"/>
+            </div>
+            <div class="hidden items-center gap-1" id="cpfError">
+              <span class="material-symbols-outlined text-error" style="font-size:16px;">error</span>
+              <span class="text-[12px] leading-4 text-error" id="cpfErrorText">Por favor, insira um CPF válido.</span>
+            </div>
+          </div>
+          <button id="submitBtn" type="submit" class="w-full flex items-center justify-center gap-2 bg-primary-container text-white py-3 px-4 rounded text-[14px] font-semibold hover:bg-primary transition-all h-12">
+            <span class="material-symbols-outlined" style="font-size:20px;" id="btnIcon">search</span>
+            <span id="btnText">Consultar</span>
+          </button>
+        </form>
+        <div class="mt-8 pt-6 border-t border-surface-container-high flex items-center justify-center gap-2 opacity-60">
+          <span class="material-symbols-outlined text-on-surface-variant" style="font-size:16px;">lock</span>
+          <span class="text-[12px] leading-4 text-on-surface-variant">Ambiente Seguro</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADO -->
+    <section id="view-resultado" class="view w-full justify-center">
+      <div id="resultado-card" class="w-full max-w-md bg-surface-container-lowest rounded-xl border border-outline-variant shadow-institutional p-unit-lg flex flex-col gap-unit-lg animate-entrance">
+        <div class="flex flex-col items-center text-center pb-unit-sm border-b border-outline-variant/30">
+          <div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings:'FILL' 1;">check_circle</span>
+          </div>
+          <h2 class="text-[24px] leading-8 font-semibold text-on-surface mb-1" id="res-titulo">Prova encontrada</h2>
+          <p class="text-[14px] leading-5 text-on-surface-variant" id="res-subtitulo">Confira seus dados antes de acessar a prova.</p>
+        </div>
+        <dl class="flex flex-col">
+          <div id="bloco-nome" class="py-3 border-b border-outline-variant/50 flex flex-col gap-1">
+            <dt class="text-[12px] leading-4 font-medium text-outline">Nome completo</dt>
+            <dd id="res-nome" class="text-[16px] leading-6 text-on-surface font-medium"></dd>
+          </div>
+          <div class="py-3 border-b border-outline-variant/50 flex flex-col gap-1">
+            <dt class="text-[12px] leading-4 font-medium text-outline">CPF</dt>
+            <dd id="res-cpf" class="text-[16px] leading-6 text-on-surface font-medium"></dd>
+          </div>
+          <div id="bloco-codigos" class="py-3 flex flex-col gap-1 items-start">
+            <dt class="text-[12px] leading-4 font-medium text-outline mb-1">Código de Acesso</dt>
+            <dd id="res-codigos" class="flex flex-wrap gap-2"></dd>
+          </div>
+        </dl>
+        <div id="bloco-cartao" class="hidden flex-col gap-3">
+          <img id="res-cartao" alt="Cartão de acesso da Olimpíada Nacional de Ciências" class="w-full rounded-lg border border-outline-variant bg-white"/>
+        </div>
+        <div class="flex flex-col gap-3 mt-2">
+          <a id="btn-prova" href="https://prova.olimpiadadegeoinformacao.com.br/" target="_blank" rel="noopener noreferrer"
+            class="w-full bg-primary-container hover:brightness-90 text-white font-semibold text-[14px] py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all focus:ring-2 focus:ring-primary-container focus:ring-offset-2">
+            Acessar Prova
+            <span class="material-symbols-outlined" style="font-size:18px;">open_in_new</span>
+          </a>
+          <a id="btn-baixar-cartao" href="#" download="cartao-acesso-onc.jpg"
+            class="hidden w-full bg-primary-container hover:brightness-90 text-white font-semibold text-[14px] py-3 px-4 rounded-lg items-center justify-center gap-2 transition-all focus:ring-2 focus:ring-primary-container focus:ring-offset-2">
+            Baixar cartão de acesso
+            <span class="material-symbols-outlined" style="font-size:18px;">download</span>
+          </a>
+          <button type="button" id="btn-nova" class="w-full text-center text-primary-container hover:text-primary transition-colors font-semibold text-[14px] py-2 hover:underline">
+            Nova Consulta
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÃO ENCONTRADO -->
+    <section id="view-nao-encontrado" class="view w-full justify-center">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-xl border border-outline-variant shadow-institutional p-unit-lg flex flex-col gap-unit-lg animate-entrance">
+        <div class="flex flex-col items-center text-center pb-unit-sm border-b border-outline-variant/30">
+          <div class="w-12 h-12 rounded-full bg-error-container/60 flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined text-error text-3xl" style="font-variation-settings:'FILL' 1;">error</span>
+          </div>
+          <h2 class="text-[24px] leading-8 font-semibold text-on-surface mb-1" id="nao-encontrado-titulo">CPF não encontrado</h2>
+          <p class="text-[14px] leading-5 text-on-surface-variant" id="nao-encontrado-texto">Não encontramos um cartão ou prova vinculado a este CPF. Confira os dígitos e tente novamente.</p>
+        </div>
+        <button type="button" id="btn-tentar" class="w-full bg-primary-container hover:bg-primary text-white font-semibold text-[14px] py-3 px-4 rounded-lg">
+          Tentar novamente
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-low w-full py-unit-lg border-t border-outline-variant mt-auto relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-unit-md px-edge-margin-mobile md:px-edge-margin-desktop w-full max-w-container-max mx-auto">
+      <span class="text-[12px] leading-4 font-medium text-secondary">Desenvolvido por Dhenison Carlos</span>
+      <nav class="flex items-center gap-unit-lg">
+        <a class="text-[12px] leading-4 text-on-surface-variant hover:underline hover:text-primary opacity-80 hover:opacity-100" href="#">Termos de Uso</a>
+        <a class="text-[12px] leading-4 text-on-surface-variant hover:underline hover:text-primary opacity-80 hover:opacity-100" href="#">Privacidade</a>
+        <a class="text-[12px] leading-4 text-on-surface-variant hover:underline hover:text-primary opacity-80 hover:opacity-100" href="#">Suporte</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://rcrzekijizmmviyeeott.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJjcnpla2lqaXptbXZpeWVlb3R0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2ODM4NzAsImV4cCI6MjEwMzI1OTg3MH0.20pzRIB1hpDjTWMV64vtaH8Bh8dMa7YJJ3aCpYRHc-Y";
+    var supabase = null;
+    try {
+      if (window.supabase) supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } catch (err) {}
+    const STORAGE_KEY = "obgeo_resultado";
+    const OLIMPIADA_KEY = "portal_olimpiada";
+    var olimpiadaAtual = "";
+    try {
+      olimpiadaAtual = sessionStorage.getItem(OLIMPIADA_KEY) || "";
+    } catch (err) {}
+    const views = {
+      inicio: document.getElementById("view-inicio"),
+      consulta: document.getElementById("view-consulta"),
+      resultado: document.getElementById("view-resultado"),
+      "nao-encontrado": document.getElementById("view-nao-encontrado")
+    };
+
+    function showView(name) {
+      Object.keys(views).forEach(function (key) {
+        views[key].classList.toggle("is-active", key === name);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function route() {
+      const hash = (location.hash || "#/").replace(/^#/, "");
+      const path = hash.replace(/^\//, "") || "inicio";
+      if (path === "resultado") {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          location.hash = "#/consulta";
+          return;
+        }
+        renderResultado(JSON.parse(saved));
+        showView("resultado");
+        return;
+      }
+      if (path === "nao-encontrado") {
+        showView("nao-encontrado");
+        return;
+      }
+      if (path === "consulta") {
+        if (!getOlimpiada()) {
+          location.hash = "#/";
+          return;
+        }
+        applyConsultaCopy();
+        showView("consulta");
+        return;
+      }
+      showView("inicio");
+      var savedOli = getOlimpiada();
+      if (savedOli) {
+        document.getElementById("olimpiada-select").value = savedOli;
+      }
+    }
+
+    function onlyDigits(value) {
+      return String(value || "").replace(/\D/g, "");
+    }
+
+    function maskCpf(value) {
+      var v = onlyDigits(value).slice(0, 11);
+      if (v.length > 9) return v.replace(/^(\d{3})(\d{3})(\d{3})(\d{1,2}).*/, "$1.$2.$3-$4");
+      if (v.length > 6) return v.replace(/^(\d{3})(\d{3})(\d{1,3}).*/, "$1.$2.$3");
+      if (v.length > 3) return v.replace(/^(\d{3})(\d{1,3}).*/, "$1.$2");
+      return v;
+    }
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code).then(function () {
+        var chips = document.querySelectorAll("[data-code]");
+        chips.forEach(function (el) {
+          if (el.getAttribute("data-code") === code) {
+            var label = el.querySelector(".code-label");
+            var icon = el.querySelector(".code-icon");
+            label.textContent = "Copiado";
+            icon.textContent = "check";
+            setTimeout(function () {
+              label.textContent = code;
+              icon.textContent = "vpn_key";
+            }, 1400);
+          }
+        });
+      });
+    }
+
+    function getOlimpiada() {
+      if (olimpiadaAtual) return olimpiadaAtual;
+      try {
+        return sessionStorage.getItem(OLIMPIADA_KEY) || "";
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function setOlimpiada(slug) {
+      olimpiadaAtual = slug || "";
+      try {
+        if (olimpiadaAtual) sessionStorage.setItem(OLIMPIADA_KEY, olimpiadaAtual);
+        else sessionStorage.removeItem(OLIMPIADA_KEY);
+      } catch (err) {}
+    }
+
+    function irParaConsulta(slug) {
+      if (!slug) {
+        document.getElementById("olimpiada-error").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("olimpiada-error").classList.add("hidden");
+      setOlimpiada(slug);
+      applyConsultaCopy();
+      showView("consulta");
+      if (location.hash !== "#/consulta") location.hash = "#/consulta";
+    }
+
+    function applyConsultaCopy() {
+      var onc = getOlimpiada() === "onc";
+      document.getElementById("consulta-titulo").textContent = onc ? "Consulta de cartão" : "Consulta de Prova";
+      document.getElementById("consulta-texto").textContent = onc
+        ? "Informe seu CPF para localizar seu cartão de acesso."
+        : "Informe seu CPF para localizar sua prova.";
+    }
+
+    function sha256Hex(text) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+        return Array.from(new Uint8Array(buf)).map(function (b) {
+          return b.toString(16).padStart(2, "0");
+        }).join("");
+      });
+    }
+
+    function imageExists(url) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () { resolve(true); };
+        img.onerror = function () { resolve(false); };
+        img.src = url;
+      });
+    }
+
+    function renderResultado(aluno) {
+      var onc = !!(aluno && (aluno.tipo === "onc" || aluno.tipo === "cartao" || aluno.url_cartao));
+      var card = document.getElementById("resultado-card");
+      card.classList.toggle("max-w-md", !onc);
+      card.classList.toggle("max-w-3xl", !!onc);
+      document.getElementById("res-titulo").textContent = onc ? "Cartão encontrado" : "Prova encontrada";
+      document.getElementById("res-subtitulo").textContent = onc
+        ? "Confira seus dados e o cartão de acesso da Olimpíada Nacional de Ciências."
+        : "Confira seus dados antes de acessar a prova.";
+      document.getElementById("bloco-nome").classList.toggle("hidden", onc && !aluno.nome);
+      document.getElementById("res-nome").textContent = aluno.nome || "";
+      document.getElementById("res-cpf").textContent = aluno.cpf_mascarado || "";
+      var wrap = document.getElementById("res-codigos");
+      wrap.innerHTML = "";
+      (aluno.codigos || []).forEach(function (code) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-code", code);
+        btn.className = "inline-flex items-center px-3 py-1 rounded-full bg-primary-container/10 text-primary-container text-[12px] leading-4 font-medium tracking-wide hover:bg-primary-container/20";
+        btn.title = "Copiar código";
+        btn.innerHTML = '<span class="material-symbols-outlined code-icon mr-1" style="font-size:16px;">vpn_key</span><span class="code-label">' + code + "</span>";
+        btn.addEventListener("click", function () { copyCode(code); });
+        wrap.appendChild(btn);
+      });
+      document.getElementById("bloco-codigos").classList.toggle("hidden", onc);
+      document.getElementById("btn-prova").classList.toggle("hidden", onc);
+      document.getElementById("btn-prova").href = aluno.url_prova || "https://prova.olimpiadadegeoinformacao.com.br/";
+      var blocoCartao = document.getElementById("bloco-cartao");
+      var btnBaixar = document.getElementById("btn-baixar-cartao");
+      var img = document.getElementById("res-cartao");
+      if (onc && aluno.url_cartao) {
+        blocoCartao.classList.remove("hidden");
+        blocoCartao.classList.add("flex");
+        img.src = aluno.url_cartao;
+        btnBaixar.href = aluno.url_cartao;
+        btnBaixar.classList.remove("hidden");
+        btnBaixar.classList.add("flex");
+      } else {
+        blocoCartao.classList.add("hidden");
+        blocoCartao.classList.remove("flex");
+        img.removeAttribute("src");
+        btnBaixar.classList.add("hidden");
+        btnBaixar.classList.remove("flex");
+      }
+    }
+
+    function showNaoEncontrado(rateLimited) {
+      document.getElementById("nao-encontrado-titulo").textContent = rateLimited ? "Muitas tentativas" : "CPF não encontrado";
+      document.getElementById("nao-encontrado-texto").textContent = rateLimited
+        ? "Aguarde alguns minutos e tente novamente."
+        : (getOlimpiada() === "onc"
+          ? "Não há cartão de acesso vinculado a este CPF. Confira os dígitos e tente novamente."
+          : "Não há prova vinculada a este CPF. Confira os dígitos e tente novamente.");
+      location.hash = "#/nao-encontrado";
+    }
+
+    document.getElementById("olimpiada-select").addEventListener("change", function () {
+      if (this.value) irParaConsulta(this.value);
+    });
+
+    document.getElementById("form-inicio").addEventListener("submit", function (e) {
+      e.preventDefault();
+      irParaConsulta(document.getElementById("olimpiada-select").value);
+    });
+
+    var cpfInput = document.getElementById("cpf");
+    cpfInput.addEventListener("input", function (e) {
+      e.target.value = maskCpf(e.target.value);
+      document.getElementById("cpfError").classList.add("hidden");
+      document.getElementById("cpfError").classList.remove("flex");
+      cpfInput.classList.remove("border-error");
+    });
+
+    function showCpfError(msg) {
+      document.getElementById("cpfErrorText").textContent = msg;
+      document.getElementById("cpfError").classList.remove("hidden");
+      document.getElementById("cpfError").classList.add("flex");
+      cpfInput.classList.add("border-error");
+      cpfInput.focus();
+    }
+
+    function resetButton(btn, btnIcon, btnText, spinner) {
+      if (spinner && spinner.parentNode) spinner.remove();
+      btnIcon.style.display = "";
+      btnText.style.display = "";
+      btn.disabled = false;
+      cpfInput.disabled = false;
+      btn.classList.remove("opacity-90", "cursor-not-allowed");
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var raw = onlyDigits(cpfInput.value);
+      if (raw.length !== 11) {
+        showCpfError("Por favor, insira um CPF válido.");
+        return;
+      }
+
+      var btn = document.getElementById("submitBtn");
+      var btnIcon = document.getElementById("btnIcon");
+      var btnText = document.getElementById("btnText");
+      btn.disabled = true;
+      cpfInput.disabled = true;
+      btn.classList.add("opacity-90", "cursor-not-allowed");
+      btnIcon.style.display = "none";
+      btnText.style.display = "none";
+      var spinner = document.createElement("div");
+      spinner.className = "spinner";
+      btn.appendChild(spinner);
+
+      try {
+        var olimpiada = getOlimpiada();
+        if (!olimpiada) {
+          resetButton(btn, btnIcon, btnText, spinner);
+          location.hash = "#/";
+          return;
+        }
+
+        var data = null;
+        if (supabase) {
+          var resp = await supabase.rpc("consultar_prova", { p_cpf: raw, p_olimpiada: olimpiada });
+          if (resp.error) {
+            if (olimpiada !== "onc") {
+              resetButton(btn, btnIcon, btnText, spinner);
+              showCpfError("Não foi possível consultar agora. Tente novamente.");
+              return;
+            }
+          } else {
+            data = resp.data;
+            if (data && data.found === true) {
+              resetButton(btn, btnIcon, btnText, spinner);
+              sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+              location.hash = "#/resultado";
+              return;
+            }
+            if (data && data.error === "rate_limited") {
+              resetButton(btn, btnIcon, btnText, spinner);
+              showNaoEncontrado(true);
+              return;
+            }
+          }
+        } else if (olimpiada !== "onc") {
+          resetButton(btn, btnIcon, btnText, spinner);
+          showCpfError("Não foi possível consultar agora. Tente novamente.");
+          return;
+        }
+
+        if (olimpiada === "onc") {
+          var hash = await sha256Hex(raw);
+          var urlCartao = "cartoes-onc/" + hash + ".jpg";
+          var existe = await imageExists(urlCartao);
+          resetButton(btn, btnIcon, btnText, spinner);
+          if (existe) {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+              found: true,
+              tipo: "cartao",
+              nome: "",
+              cpf_mascarado: maskCpf(raw),
+              codigos: [],
+              url_cartao: urlCartao
+            }));
+            location.hash = "#/resultado";
+            return;
+          }
+          showNaoEncontrado(false);
+          return;
+        }
+
+        resetButton(btn, btnIcon, btnText, spinner);
+        showNaoEncontrado(false);
+      } catch (err) {
+        resetButton(btn, btnIcon, btnText, spinner);
+        showCpfError("Não foi possível consultar agora. Tente novamente.");
+      }
+    });
+
+    document.getElementById("btn-nova").addEventListener("click", function () {
+      sessionStorage.removeItem(STORAGE_KEY);
+      cpfInput.value = "";
+      location.hash = "#/consulta";
+    });
+    document.getElementById("btn-tentar").addEventListener("click", function () {
+      location.hash = "#/consulta";
+    });
+
+    window.addEventListener("hashchange", route);
+    route();
+  </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portal do Candidato - Resultado</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#434654",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#be1e26",
+                        "surface-container-high": "#e1e8fd",
+                        "surface-tint": "#1353d8",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c5d7",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#00174d",
+                        "on-tertiary-container": "#ffd3cf",
+                        "on-primary-fixed-variant": "#003dab",
+                        "background": "#f9f9ff",
+                        "tertiary": "#980014",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-variant": "#dce2f7",
+                        "on-secondary-fixed": "#002113",
+                        "surface-dim": "#d3daef",
+                        "inverse-on-surface": "#edf0ff",
+                        "on-surface": "#141b2b",
+                        "surface-container-low": "#f1f3ff",
+                        "inverse-surface": "#293040",
+                        "on-background": "#141b2b",
+                        "on-secondary-container": "#00714d",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#1a56db",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-container": "#e9edff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "surface-container-highest": "#dce2f7",
+                        "inverse-primary": "#b5c4ff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#003fb1",
+                        "on-tertiary-fixed": "#410004",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-primary-container": "#d4dcff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary": "#006c49",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit-lg": "1.5rem",
+                        "unit-xs": "0.25rem",
+                        "unit-md": "1rem",
+                        "edge-margin-mobile": "1rem",
+                        "container-max": "1280px",
+                        "unit-xl": "2.5rem",
+                        "gutter": "1.5rem",
+                        "unit-sm": "0.5rem",
+                        "edge-margin-desktop": "2.5rem"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        @keyframes fadeScaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .animate-entrance {
+            animation: fadeScaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Institutional large soft shadow */
+        .shadow-institutional {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim fixed top-0 w-full shadow-sm dark:bg-surface-container-low z-50">
+<div class="flex justify-between items-center px-edge-margin-mobile md:px-edge-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">school</span>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim tracking-tight">Portal do Candidato</h1>
+</div>
+<div class="flex items-center">
+<button aria-label="Ajuda" class="p-2 rounded-full text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-edge-margin-mobile md:p-edge-margin-desktop mt-16 py-unit-xl">
+<!-- Results Card -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl border border-outline-variant shadow-institutional p-unit-lg flex flex-col gap-unit-lg animate-entrance opacity-0">
+<!-- Header/Status Area -->
+<div class="flex flex-col items-center text-center pb-unit-sm border-b border-outline-variant/30">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Prova encontrada</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Confira seus dados antes de acessar a prova.</p>
+</div>
+<!-- Data Fields List -->
+<dl class="flex flex-col">
+<div class="py-3 border-b border-outline-variant/50 flex flex-col gap-1">
+<dt class="font-label-sm text-label-sm text-outline">Nome completo</dt>
+<dd class="font-body-md text-body-md text-on-surface font-medium">João da Silva Santos</dd>
+</div>
+<div class="py-3 border-b border-outline-variant/50 flex flex-col gap-1">
+<dt class="font-label-sm text-label-sm text-outline">CPF</dt>
+<dd class="font-body-md text-body-md text-on-surface font-medium">076.869.632-17</dd>
+</div>
+<div class="py-3 flex flex-col gap-1 items-start">
+<dt class="font-label-sm text-label-sm text-outline mb-1">Código de Acesso</dt>
+<dd>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container/10 text-primary-container font-label-sm text-label-sm tracking-wide">
+<span class="material-symbols-outlined text-[16px] mr-1">vpn_key</span>
+                            PRV-2026-001245
+                        </span>
+</dd>
+</div>
+</dl>
+<!-- Actions Area -->
+<div class="flex flex-col gap-3 mt-2">
+<button class="w-full bg-primary-container hover:brightness-90 text-surface-container-lowest font-label-md text-label-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all focus:ring-2 focus:ring-primary-container focus:ring-offset-2">
+                    Acessar Prova
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+<a class="w-full text-center text-primary-container hover:text-primary transition-colors font-label-md text-label-md py-2 hover:underline" href="#">
+                    Nova Consulta
+                </a>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest w-full py-unit-lg border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-unit-md px-edge-margin-mobile md:px-edge-margin-desktop w-full max-w-container-max mx-auto">
+<div class="font-label-md text-label-md font-semibold text-on-surface">
+                Desenvolvido por Dhenison Carlos
+            </div>
+<nav class="flex items-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100" href="#">Termos de Uso</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100" href="#">Privacidade</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100" href="#">Suporte</a>
+</nav>
+</div>
+</footer>
+</body></html>
