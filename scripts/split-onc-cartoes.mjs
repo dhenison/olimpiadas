@@ -10,8 +10,9 @@ const PDF_PATH = join(ROOT, "cartao de acesso onc.pdf");
 const XLSX_PATH = join(ROOT, "alunos.xlsx");
 const OUT_DIR = join(ROOT, "cartoes-onc");
 const PDFJS = join(ROOT, "node_modules", "pdfjs-dist");
-const SCALE = 2;
-const JPEG_QUALITY = 0.9;
+// PDF é 72 dpi. Escala 4 ≈ 288 dpi; JPEG alto evita o borrão da extração anterior.
+const SCALE = 4;
+const JPEG_QUALITY = 0.98;
 
 function dirPath(absPath) {
   return absPath.replace(/\\/g, "/").replace(/\/?$/, "/");
@@ -176,14 +177,19 @@ for (let n = 1; n <= doc.numPages; n++) {
   const content = await page.getTextContent();
   const cards = cardsFromPage(content, pageHeight);
   const viewport = page.getViewport({ scale: SCALE });
-  const full = canvasFactory.create(viewport.width, viewport.height);
+  const width = Math.ceil(viewport.width);
+  const height = Math.ceil(viewport.height);
+  const full = canvasFactory.create(width, height);
+  full.context.imageSmoothingEnabled = false;
   await page.render({
     canvasContext: full.context,
     viewport,
-    canvasFactory
+    canvasFactory,
+    intent: "print",
+    background: "#FFFFFF"
   }).promise;
 
-  const halfH = Math.floor(viewport.height / 2);
+  const halfH = Math.floor(height / 2);
   const halves = [
     { card: cards[0], sy: 0 },
     { card: cards[1], sy: halfH }
@@ -203,11 +209,12 @@ for (let n = 1; n <= doc.numPages; n++) {
       continue;
     }
     usedCpfs.add(rec.cpf);
-    const dest = createCanvas(viewport.width, halfH);
+    const dest = createCanvas(width, halfH);
     const ctx = dest.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, viewport.width, halfH);
-    ctx.drawImage(full.canvas, 0, half.sy, viewport.width, halfH, 0, 0, viewport.width, halfH);
+    ctx.fillRect(0, 0, width, halfH);
+    ctx.drawImage(full.canvas, 0, half.sy, width, halfH, 0, 0, width, halfH);
     const hash = sha256Hex(rec.cpf);
     writeFileSync(join(OUT_DIR, `${hash}.jpg`), dest.toBuffer("image/jpeg", JPEG_QUALITY));
     stats.saved += 1;
@@ -228,6 +235,7 @@ writeFileSync(
     skippedInvalidRows: registered.skipped,
     registeredWithoutCard: missingRegistered,
     scale: SCALE,
+    jpegQuality: JPEG_QUALITY,
     generatedAt: new Date().toISOString()
   }, null, 2)
 );
